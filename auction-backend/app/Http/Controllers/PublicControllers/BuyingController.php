@@ -11,7 +11,7 @@ use App\User;
 class BuyingController extends Controller
 {
     public function buy(){
-        $products = AuctionProducts::where('user_id','!=',Auth::user()->id)->where('sold',0)->where('approved',1)->where('end_date_time','>=',date('Y-m-d H:m',time()))->get();
+        $products = AuctionProducts::where('user_id','!=',Auth::user()->id)->where('sold',0)->where('approved',1)->where('end_date_time','>=',date('Y-m-d H:i'))->get();
         return view('buyProducts')->with('products',$products);
     }
     public function buyProduct($id){

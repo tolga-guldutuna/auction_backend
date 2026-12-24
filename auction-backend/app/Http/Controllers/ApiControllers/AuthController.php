@@ -75,7 +75,7 @@ class AuthController extends Controller
         }
         $user = User::where('email', $request->email)->first();
         $token = $user->createToken($request->headers->get('user-agent'), []);
-        $userDetails = $user->get(['firstname', 'lastname', 'email'])->first()->toArray();
+        $userDetails = array_only($user->toArray(), ['firstname', 'lastname', 'email']);
         return response()->json([
             'status' => 'success',
             'message' => 'You have successfully logged in',
