@@ -97,7 +97,7 @@
                     useCurrent: false,
                     minDate:moment().add(2,'days'),
                     maxDate:moment().add(720,'days'),
-                    format: 'YYYY-MM-DD HH:m',
+                    format: 'YYYY-MM-DD HH:mm',
                     
                 });
             });

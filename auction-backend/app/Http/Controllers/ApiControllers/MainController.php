@@ -12,7 +12,7 @@ use DB;
 class MainController extends Controller
 {
     public function bids(Request $request){
-    	$products = AuctionProducts::where('user_id','!=',$request->user()->id)->where('sold',0)->where('approved',1)->where('end_date_time','>=',date('Y-m-d H:m',time()))->orderBy('id','desc')->get();
+    	$products = AuctionProducts::where('user_id','!=',$request->user()->id)->where('sold',0)->where('approved',1)->where('end_date_time','>=',date('Y-m-d H:i'))->orderBy('id','desc')->get();
     	$productsArray=[];
     	foreach($products as $product){
     		$singleProductDetails = $product->toArray();
@@ -30,7 +30,7 @@ class MainController extends Controller
         return Response()->json($productsArray);
     }
     public function bid($id){
-    	$productObj = AuctionProducts::where('id',$id)->where('sold',0)->where('approved',1)->where('end_date_time','>=',date('Y-m-d H:m',time()))->firstOrFail();
+    	$productObj = AuctionProducts::where('id',$id)->where('sold',0)->where('approved',1)->where('end_date_time','>=',date('Y-m-d H:i'))->firstOrFail();
     	$product = $productObj->toArray();
     	$product['user']=$productObj->user();
     	$product['picture']=asset('img/products/'.$product['picture']);
